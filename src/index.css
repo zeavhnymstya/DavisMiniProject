@@ -1,47 +1,82 @@
 @import "tailwindcss";
 
 @theme {
-  --color-dashboard-bg: #030712; /* gray-950 */
-  --color-card-bg: rgba(17, 24, 39, 0.7); /* gray-900 with alpha */
-  --color-card-border: rgba(255, 255, 255, 0.08);
-  --color-neon-green: #22c55e;
+  --color-dashboard-bg: #f8fafc; /* slate-50 */
+  --color-card-bg: rgba(255, 255, 255, 0.85); /* white with alpha */
+  --color-card-border: rgba(0, 0, 0, 0.06);
+  --color-neon-green: #10b981;
   --color-neon-blue: #3b82f6;
-  --color-neon-purple: #a855f7;
+  --color-neon-purple: #8b5cf6;
+}
+
+@keyframes gradientBg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-15px) scale(1.02); }
+  100% { transform: translateY(0px) scale(1); }
 }
 
 body {
-  background-color: var(--color-dashboard-bg);
-  color: #f3f4f6; /* gray-100 */
+  background: linear-gradient(-45deg, #f8fafc, #eef2ff, #f0fdf4, #fdf4ff);
+  background-size: 400% 400%;
+  animation: gradientBg 15s ease infinite;
+  color: #1e293b;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background-image: 
-    radial-gradient(circle at 0% 0%, rgba(34, 197, 94, 0.06), transparent 30%),
-    radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.06), transparent 30%);
-  background-attachment: fixed;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Abstract Blobs in Background */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  filter: blur(100px);
+  z-index: -1;
+  border-radius: 50%;
+  animation: float 12s ease-in-out infinite;
+}
+
+body::before {
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: rgba(59, 130, 246, 0.25); /* blue */
+}
+
+body::after {
+  bottom: -10%;
+  right: -10%;
+  width: 40vw;
+  height: 40vw;
+  background: rgba(236, 72, 153, 0.25); /* pink */
+  animation-delay: -6s;
 }
 
 /* Glassmorphism Utilities */
 .glass-panel {
-  background-color: var(--color-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-card-border);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  border-radius: 1.25rem;
 }
 
-/* Custom Scrollbar for premium feel */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.25); }

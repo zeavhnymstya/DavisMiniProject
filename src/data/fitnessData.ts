@@ -1,62 +1,77 @@
-export interface WorkoutSession {
-  id: string;
-  memberId: string;
-  memberName: string;
-  date: string;
-  duration: number; // in minutes
-  calories: number;
-  type: 'Cardio' | 'Strength' | 'Yoga' | 'HIIT';
+export interface ScreenTimeSession {
+  day: string;
+  totalHours: number;
+  app: string;
+  duration: number;
+  category: 'Sosial Media' | 'Hiburan' | 'Belajar';
 }
 
 export const kpiData = {
-  totalUsers: 1245,
-  avgWorkoutDuration: 45, // minutes
-  totalCaloriesBurned: 154200, // this month
-  goalCompletionRate: 87, // %
+  totalHours: 45,
+  avgHoursPerDay: 6.4,
+  mostUsedApp: 'Instagram & TikTok',
+  mostActiveDay: 'Sabtu (9 Jam)',
 };
 
-// Line Chart Data: Calories burned trend over the last 7 days
-export const caloriesTrendData = [
-  { day: 'Mon', calories: 420 },
-  { day: 'Tue', calories: 510 },
-  { day: 'Wed', calories: 380 },
-  { day: 'Thu', calories: 650 },
-  { day: 'Fri', calories: 480 },
-  { day: 'Sat', calories: 850 },
-  { day: 'Sun', calories: 720 },
+// Line Chart Data: Screen time harian
+export const dailyScreenTime = [
+  { day: 'Senin', hours: 6 },
+  { day: 'Selasa', hours: 7 },
+  { day: 'Rabu', hours: 5 },
+  { day: 'Kamis', hours: 8 },
+  { day: 'Jumat', hours: 6 },
+  { day: 'Sabtu', hours: 9 },
+  { day: 'Minggu', hours: 4 },
 ];
 
-// Bar Chart Data: Comparison of average workout duration per day
-export const workoutDurationData = [
-  { day: 'Mon', avgDuration: 30 },
-  { day: 'Tue', avgDuration: 45 },
-  { day: 'Wed', avgDuration: 35 },
-  { day: 'Thu', avgDuration: 50 },
-  { day: 'Fri', avgDuration: 40 },
-  { day: 'Sat', avgDuration: 75 },
-  { day: 'Sun', avgDuration: 60 },
+// Bar Chart Data: Durasi per Aplikasi
+export const appUsageDuration = [
+  { app: 'Instagram', duration: 9.5, category: 'Sosial Media' },
+  { app: 'TikTok', duration: 9.5, category: 'Hiburan' },
+  { app: 'YouTube', duration: 9, category: 'Hiburan' },
+  { app: 'WhatsApp', duration: 6, category: 'Sosial Media' },
+  { app: 'Google Docs', duration: 5.5, category: 'Belajar' },
+  { app: 'Chrome', duration: 5.5, category: 'Belajar' },
 ];
 
-// Pie Chart Data: Distribution of workout types
-export const workoutTypeDistribution = [
-  { type: 'Strength', value: 45 },
-  { type: 'Cardio', value: 30 },
-  { type: 'HIIT', value: 15 },
-  { type: 'Yoga', value: 10 },
+// Pie Chart Data: Kategori Penggunaan (Sosial Media: Biru, Hiburan: Merah, Belajar: Hijau)
+export const categoryDistribution = [
+  { category: 'Hiburan', value: 18.5, color: '#ef4444' }, // Red
+  { category: 'Sosial Media', value: 15.5, color: '#3b82f6' }, // Blue
+  { category: 'Belajar', value: 11.0, color: '#22c55e' }, // Green
 ];
 
-// Table Data: Recent workout sessions
-export const recentWorkouts: WorkoutSession[] = [
-  { id: 'W001', memberId: 'M102', memberName: 'Alex Jordan', date: '2026-04-05', duration: 45, calories: 520, type: 'Cardio' },
-  { id: 'W002', memberId: 'M105', memberName: 'Sarah Smith', date: '2026-04-05', duration: 60, calories: 450, type: 'Strength' },
-  { id: 'W003', memberId: 'M211', memberName: 'Michael Chen', date: '2026-04-04', duration: 30, calories: 380, type: 'HIIT' },
-  { id: 'W004', memberId: 'M188', memberName: 'Emma Davis', date: '2026-04-04', duration: 45, calories: 210, type: 'Yoga' },
-  { id: 'W005', memberId: 'M090', memberName: 'Chris Wilson', date: '2026-04-03', duration: 90, calories: 810, type: 'Strength' },
+// Table Data: Raw Dataset
+export const rawDataset: ScreenTimeSession[] = [
+  { day: 'Senin', totalHours: 6, app: 'Instagram', duration: 2, category: 'Sosial Media' },
+  { day: 'Senin', totalHours: 6, app: 'YouTube', duration: 1.5, category: 'Hiburan' },
+  { day: 'Senin', totalHours: 6, app: 'WhatsApp', duration: 1, category: 'Sosial Media' },
+  { day: 'Senin', totalHours: 6, app: 'Google Docs', duration: 1.5, category: 'Belajar' },
+  { day: 'Selasa', totalHours: 7, app: 'TikTok', duration: 2.5, category: 'Hiburan' },
+  { day: 'Selasa', totalHours: 7, app: 'WhatsApp', duration: 1, category: 'Sosial Media' },
+  { day: 'Selasa', totalHours: 7, app: 'Chrome', duration: 2, category: 'Belajar' },
+  { day: 'Selasa', totalHours: 7, app: 'Instagram', duration: 1.5, category: 'Sosial Media' },
+  { day: 'Rabu', totalHours: 5, app: 'YouTube', duration: 2, category: 'Hiburan' },
+  { day: 'Rabu', totalHours: 5, app: 'WhatsApp', duration: 1, category: 'Sosial Media' },
+  { day: 'Rabu', totalHours: 5, app: 'Google Docs', duration: 2, category: 'Belajar' },
+  { day: 'Kamis', totalHours: 8, app: 'TikTok', duration: 3, category: 'Hiburan' },
+  { day: 'Kamis', totalHours: 8, app: 'Instagram', duration: 2, category: 'Sosial Media' },
+  { day: 'Kamis', totalHours: 8, app: 'Chrome', duration: 2, category: 'Belajar' },
+  { day: 'Kamis', totalHours: 8, app: 'WhatsApp', duration: 1, category: 'Sosial Media' },
+  { day: 'Jumat', totalHours: 6, app: 'YouTube', duration: 2, category: 'Hiburan' },
+  { day: 'Jumat', totalHours: 6, app: 'Instagram', duration: 2, category: 'Sosial Media' },
+  { day: 'Jumat', totalHours: 6, app: 'Google Docs', duration: 2, category: 'Belajar' },
+  { day: 'Sabtu', totalHours: 9, app: 'TikTok', duration: 4, category: 'Hiburan' },
+  { day: 'Sabtu', totalHours: 9, app: 'YouTube', duration: 2, category: 'Hiburan' },
+  { day: 'Sabtu', totalHours: 9, app: 'WhatsApp', duration: 1, category: 'Sosial Media' },
+  { day: 'Sabtu', totalHours: 9, app: 'Instagram', duration: 2, category: 'Sosial Media' },
+  { day: 'Minggu', totalHours: 4, app: 'YouTube', duration: 1.5, category: 'Hiburan' },
+  { day: 'Minggu', totalHours: 4, app: 'WhatsApp', duration: 1, category: 'Sosial Media' },
+  { day: 'Minggu', totalHours: 4, app: 'Chrome', duration: 1.5, category: 'Belajar' },
 ];
 
-// Key Insights Content
 export const dashboardInsights = {
-  insight: 'Member paling aktif di akhir pekan (Sabtu & Minggu). Kalori terbakar dan durasi workout memuncak drastis pada hari tersebut.',
-  trend: 'Terdapat minat yang besar pada latihan beban (Strength Training) mencapai 45% dari keseluruhan aktivitas.',
-  recommendation: 'Jadwalkan kelas tambahan atau promosikan produk suplemen dan personal training khusus Strength pada hari Sabtu pagi untuk memaksimalkan retensi dan profit gym.'
+  insight: 'Penggunaan handphone paling tinggi terjadi pada hari Sabtu (9 Jam), didominasi oleh aplikasi hiburan.',
+  trend: 'Kategori Hiburan dan Sosial Media mengambil lebih dari dua pertiga dari total screen time mingguan.',
+  recommendation: 'Anda sebaiknya mengurangi porsi Hiburan & Sosial Media terutama di hari kuliah agar jadwal tidur lebih teratur dan produktivitas belajar meningkat.'
 };
